@@ -234,7 +234,7 @@ html:not(.js) .tablist{display:none}
 .field-row{display:flex;gap:16px}
 .field-row .field{flex:1;min-width:0}
 .field label{display:block;margin:0 0 6px;font-size:13px;font-weight:600;color:#3A3A3C}
-.lform input,.lform textarea{width:100%;font-family:var(--body);font-size:16px;color:#000;background:#fff;border:1px solid #8E8E93;border-radius:8px;padding:12px 14px}
+.lform input,.lform textarea{width:100%;font-family:var(--body);font-size:16px;color:#000;background:#fff;border:1px solid #848488;border-radius:8px;padding:12px 14px}
 .lform textarea{resize:vertical;min-height:132px}
 .lform input::placeholder,.lform textarea::placeholder{color:#6E6E73}
 .lform input:focus,.lform textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(11,61,145,.35)}
