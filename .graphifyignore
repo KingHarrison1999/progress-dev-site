@@ -16,3 +16,5 @@ node_modules/
 *.otf
 *.pdf
 *.mp4
+dist/
+_dev/
