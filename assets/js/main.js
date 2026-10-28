@@ -26,7 +26,7 @@
           <div class="win-wrap">
             <div class="win">
               <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(host(p.liveUrl))}</span></div>
-              <div class="win-view"><img src="${esc(p.previewImage)}" width="1200" height="3000" loading="lazy" decoding="async" alt="Full-page screenshot of the ${esc(p.name)} website"></div>
+              <div class="win-view"><img src="${esc(p.previewImage)}" width="1200" height="${p.previewHeight || 3000}" loading="lazy" decoding="async" alt="Full-page screenshot of the ${esc(p.name)} website"></div>
             </div>
           </div>
           <div class="proj-meta">
