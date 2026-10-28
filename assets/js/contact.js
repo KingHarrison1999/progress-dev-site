@@ -1,5 +1,3 @@
-const WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_KEY';
-
 (() => {
   'use strict';
   const form = document.getElementById('contact-form');
@@ -15,7 +13,6 @@ const WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_KEY';
   let submitted = false;
 
   form.noValidate = true;
-  form.elements.access_key.value = WEB3FORMS_ACCESS_KEY;
 
   function check(f) {
     const err = document.getElementById(f.el.getAttribute('aria-describedby'));
