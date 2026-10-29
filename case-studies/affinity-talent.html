@@ -23,7 +23,7 @@
 <link rel="preload" href="../assets/fonts/syne-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/previews/p3-full.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="../assets/css/styles.css?v=3">
+<link rel="stylesheet" href="../assets/css/styles.css?v=5">
 <script defer src="../assets/js/vendor/gsap.min.js"></script>
 <script defer src="../assets/js/vendor/ScrollTrigger.min.js"></script>
 <script defer src="../assets/js/vendor/lenis.min.js"></script>
@@ -64,13 +64,14 @@
       </div>
       <div class="cs-intro">
         <div>
-          <p class="proj-type rv d0">WordPress + AI</p>
+          <p class="proj-type rv d0">WordPress site · Self-initiated demo project</p>
           <h1 id="cs-title" class="rv d0">Affinity Talent</h1>
           <ul class="chips rv d2" aria-label="Tech"><li class="chip">WordPress</li><li class="chip">ACF</li><li class="chip">Workers AI</li></ul>
         </div>
         <div class="proj-actions rv d3">
           <div class="btn-row">
-            <a class="btn-s" href="https://affinity-talent.pages.dev" target="_blank" rel="noopener">Live site<span class="sr-only"> (opens in a new tab)</span></a>
+            <a class="btn-s" href="https://affinity-talent.pages.dev" target="_blank" rel="noopener">View live site<span class="sr-only"> (opens in a new tab)</span></a>
+            <!-- TODO: admin walkthrough video link -->
             <a class="btn-g" href="../index.html#work">Back to all work</a>
           </div>
         </div>
@@ -81,38 +82,36 @@
   <div class="cs-body container">
     <section class="cs-section" aria-labelledby="overview">
       <h2 id="overview" data-scramble>Overview</h2>
-      <div class="copy" data-reveal><p><span class="placeholder">[OVERVIEW COPY]</span></p></div>
+      <div class="copy" data-reveal><p><strong>Time taken:</strong> Built part-time over about 10 days</p></div>
     </section>
     <section class="cs-section" aria-labelledby="challenge">
       <h2 id="challenge" data-scramble>The challenge</h2>
-      <div class="copy" data-reveal><p><span class="placeholder">[CHALLENGE COPY]</span></p></div>
+      <div class="copy" data-reveal><p>A fictional London recruitment agency for marketing, creative and digital roles. Built to show a full custom WordPress build: a searchable job board, content a client can update every week without code, and an AI assistant, all hosted as a fast static site.</p></div>
     </section>
     <section class="cs-section" aria-labelledby="built">
       <h2 id="built" data-scramble>What I built</h2>
-      <div class="copy" data-reveal><p><span class="placeholder">[WHAT I BUILT COPY]</span></p></div>
+      <div class="copy" data-reveal><ul><li>A custom WordPress theme built from scratch, with no page builder or off-the-shelf template</li><li>A job board with 24 live roles: keyword search, filters for sector, location and job type, a salary range and sorting, with every search saved in the URL so it can be shared or bookmarked</li><li>Individual job pages showing the salary, reference number, closing date and the consultant who handles the role</li><li>"Ask Affinity", an AI assistant that answers questions about open roles, fees and which consultant covers which sector, then points people to the right jobs</li><li>A fully editable admin: a client can manage every job, the homepage hero and stats, the founder and consultants, the For Employers content and fees, and the contact details, without touching code</li><li>Accessibility throughout: full keyboard support, custom dropdowns with proper screen reader roles, animations that switch off for anyone with reduce motion turned on, and a site that still works with JavaScript disabled</li></ul><h3>The AI assistant</h3><p>It runs on Meta's Llama 3.1 8B through Cloudflare Workers AI, so no API key ever reaches the browser, and it only accepts requests from the live site. Questions about specific jobs are answered from the real job data in code rather than by the model, so it can't invent roles that don't exist. To keep the site fast, it only loads when someone clicks the button.</p><h3>Design</h3><p>Most recruitment sites play it safe with navy, grey and stock photos of handshakes. I built Affinity around a deep green with pink and mint accents, and a noticeboard idea for the homepage: an off-balance headline, a role pinned up with a handwritten note, and jobs shown as tickets of different widths. The job-first approach takes inspiration from Wellfound, so visitors can browse live roles straight away without signing up, but the visual design is my own. I mocked up homepage directions as static HTML before committing one to the theme, then refined it on a separate Git branch, adding a named consultant for each sector, a week-by-week hiring process and the office with a drawn map, so it reads like a specific agency rather than a template.</p><p>The part I'm most pleased with is the job search. It's what people would use most, so results update instantly as you type or change a filter, and the custom dropdowns match the brand without losing accessibility.</p></div>
     </section>
     <section class="cs-section" aria-labelledby="hardest">
       <h2 id="hardest" data-scramble>Hardest problem</h2>
-      <div class="copy" data-reveal><p><span class="placeholder">[HARDEST PROBLEM COPY]</span></p></div>
+      <div class="copy" data-reveal><h3>One problem I solved</h3><p>Hosting it as a fast static site while keeping it dynamic. Once exported, there's no server, so all searching, filtering and sorting runs in the browser over the job listings already on the page, with the filters synced to the URL. The AI assistant runs separately on a Cloudflare Worker. I also built in an export check after finding the export could silently drop files, so every deploy is confirmed complete before it goes live.</p></div>
     </section>
     <section class="cs-section" aria-labelledby="results">
       <h2 id="results" data-scramble>Results</h2>
       <div>
-        <!-- RESULTS: replace each [00] with the real Lighthouse score -->
         <ul class="scores" data-stagger>
-          <li><p class="stat-n">[00]</p><p class="stat-l">Performance</p></li>
-          <li><p class="stat-n">[00]</p><p class="stat-l">Accessibility</p></li>
-          <li><p class="stat-n">[00]</p><p class="stat-l">Best practices</p></li>
-          <li><p class="stat-n">[00]</p><p class="stat-l">SEO</p></li>
+          <li><p class="stat-n">95</p><p class="stat-l">Performance</p></li>
+          <li><p class="stat-n">100</p><p class="stat-l">Accessibility</p></li>
+          <li><p class="stat-n">100</p><p class="stat-l">Best practices</p></li>
+          <li><p class="stat-n">100</p><p class="stat-l">SEO</p></li>
         </ul>
-        <p class="copy" data-reveal><span class="placeholder">[RESULTS COPY]</span></p>
+        <div class="copy" data-reveal><p>Lighthouse, live site:</p><ul><li>Performance: 95 to 99 on mobile, 100 on desktop, on every page</li><li>Accessibility 100 on every page</li><li>Best Practices 100 on every page</li><li>SEO 100 on every page</li></ul></div>
       </div>
     </section>
     <section class="cs-section" aria-labelledby="stack">
       <h2 id="stack" data-scramble>Tech stack</h2>
       <div data-reveal>
-        <ul class="chips"><li class="chip">WordPress</li><li class="chip">ACF</li><li class="chip">Workers AI</li></ul>
-        <p class="copy"><span class="placeholder">[TECH STACK NOTES]</span></p>
+        <ul class="chips"><li class="chip">WordPress</li><li class="chip">PHP</li><li class="chip">ACF</li><li class="chip">JavaScript</li><li class="chip">CSS</li><li class="chip">Cloudflare Workers AI</li><li class="chip">Cloudflare Pages</li></ul>
       </div>
     </section>
     <section class="cs-section" aria-labelledby="gallery">

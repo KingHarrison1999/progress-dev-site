@@ -266,6 +266,13 @@ html:not(.js) .tablist{display:none}
 .cs-section h2{font-size:clamp(26px,3vw,36px);letter-spacing:-.02em}
 .cs-section .copy{font-size:17px;line-height:1.7;color:var(--text-2)}
 .cs-section .copy p+p{margin-top:16px}
+.cs-section .copy h3{font-size:20px;letter-spacing:-.01em;color:var(--text);margin:32px 0 12px}
+.cs-section .copy>h3:first-child{margin-top:0}
+.cs-section .copy ul{margin:0;padding-left:22px}
+.cs-section .copy li+li{margin-top:10px}
+.cs-section .copy p+ul,.cs-section .copy ul+p{margin-top:16px}
+.scores+.copy{margin-top:24px}
+.cs-section .copy strong{color:var(--text);font-weight:600}
 .placeholder{display:inline-block;padding:2px 8px;border:1px dashed rgba(155,216,255,.5);border-radius:6px;color:var(--ice);font-size:14px;letter-spacing:.04em}
 .scores{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px;margin:0;padding:0;list-style:none}
 .scores li{border:1px solid var(--line);border-radius:14px;padding:22px;background:var(--panel)}

@@ -23,7 +23,7 @@
 <link rel="preload" href="../assets/fonts/syne-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/manrope-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/previews/p1-full.webp" as="image" type="image/webp">
-<link rel="stylesheet" href="../assets/css/styles.css?v=3">
+<link rel="stylesheet" href="../assets/css/styles.css?v=5">
 <script defer src="../assets/js/vendor/gsap.min.js"></script>
 <script defer src="../assets/js/vendor/ScrollTrigger.min.js"></script>
 <script defer src="../assets/js/vendor/lenis.min.js"></script>
@@ -64,7 +64,7 @@
       </div>
       <div class="cs-intro">
         <div>
-          <p class="proj-type rv d0">Custom web app</p>
+          <p class="proj-type rv d0">Custom web app · Self-initiated demo project</p>
           <h1 id="cs-title" class="rv d0">InSeason</h1>
           <ul class="chips rv d2" aria-label="Tech"><li class="chip">Node.js</li><li class="chip">Supabase</li><li class="chip">Stripe</li><li class="chip">Cloudflare</li></ul>
         </div>
@@ -81,38 +81,36 @@
   <div class="cs-body container">
     <section class="cs-section" aria-labelledby="overview">
       <h2 id="overview" data-scramble>Overview</h2>
-      <div class="copy" data-reveal><p><span class="placeholder">[OVERVIEW COPY]</span></p></div>
+      <div class="copy" data-reveal><p>InSeason is a full-stack marketplace where independent sellers list pre-loved clothing and buyers browse, buy and check out securely. It's a self-initiated demo project, a replica of a marketplace I built for a real client, with a new brand, new design and new data.</p><p><strong>Time taken:</strong> About four weeks, part-time</p><h3>Try it</h3><p>Stripe's test card 4242 4242 4242 4242 (any future date, any CVC).</p></div>
     </section>
     <section class="cs-section" aria-labelledby="challenge">
       <h2 id="challenge" data-scramble>The challenge</h2>
-      <div class="copy" data-reveal><p><span class="placeholder">[CHALLENGE COPY]</span></p></div>
+      <div class="copy" data-reveal><p>Build a marketplace that works for three kinds of user: buyers who want to find something quickly, sellers who need simple tools to list and manage stock, and admins who keep the platform running.</p></div>
     </section>
     <section class="cs-section" aria-labelledby="built">
       <h2 id="built" data-scramble>What I built</h2>
-      <div class="copy" data-reveal><p><span class="placeholder">[WHAT I BUILT COPY]</span></p></div>
+      <div class="copy" data-reveal><ul><li>Buyer side: category navigation, search with category filters, product pages, recently viewed items, cart and Stripe checkout, plus order history.</li><li>Seller side: account sign-up, listing creation and management, with condition grading (new, like new, used, for parts).</li><li>Admin side: managing users, listings, categories and ad spaces from one dashboard.</li><li>Light and dark mode across every page, with keyboard and screen-reader support.</li></ul><h3>Design</h3><p>Fashion resale lives or dies on the photos, so the layout gets out of their way. There's a bold split hero for buying and selling, a category nav instead of a cluttered second search bar, and a floating search button that only appears once the main search scrolls out of view. Every card is clickable and every interactive element has a clear hover state.</p></div>
     </section>
     <section class="cs-section" aria-labelledby="hardest">
       <h2 id="hardest" data-scramble>Hardest problem</h2>
-      <div class="copy" data-reveal><p><span class="placeholder">[HARDEST PROBLEM COPY]</span></p></div>
+      <div class="copy" data-reveal><h3>Two buyers, one last item</h3><p>Most listings on InSeason are one-offs. If two people pay for the same item at the same moment, only one can get it, and the other must not be left out of pocket.</p><p>I solved this in the database, not the app. When Stripe confirms a payment, one Postgres function claims the checkout session, takes the stock with a single conditional update (it only succeeds if the item is still available), creates the order and marks the item sold, all in one transaction. Simultaneous payments queue on the same row, so exactly one wins. The other buyer is refunded automatically through Stripe, with an idempotency key so a retry can never refund twice.</p><p>Stripe can resend webhooks or send them out of order, so the handler verifies every signature and processes each checkout session once. A repeat delivery does nothing, and a failure halfway rolls everything back so the retry starts clean.</p><p><strong>Trade-off:</strong> items aren't reserved during checkout, so in a rare race the second buyer sees a charge and then a refund. It never oversells.</p><p><strong>Tested:</strong> automated tests fire two simultaneous payments for the last unit and check that exactly one order is created and the other buyer gets one refund. Duplicate and racing webhook deliveries are each checked to create an order only once.</p></div>
     </section>
     <section class="cs-section" aria-labelledby="results">
       <h2 id="results" data-scramble>Results</h2>
       <div>
-        <!-- RESULTS: replace each [00] with the real Lighthouse score -->
         <ul class="scores" data-stagger>
-          <li><p class="stat-n">[00]</p><p class="stat-l">Performance</p></li>
-          <li><p class="stat-n">[00]</p><p class="stat-l">Accessibility</p></li>
-          <li><p class="stat-n">[00]</p><p class="stat-l">Best practices</p></li>
-          <li><p class="stat-n">[00]</p><p class="stat-l">SEO</p></li>
+          <li><p class="stat-n">66</p><p class="stat-l">Performance</p></li>
+          <li><p class="stat-n">94</p><p class="stat-l">Accessibility</p></li>
+          <li><p class="stat-n">100</p><p class="stat-l">Best practices</p></li>
+          <li><p class="stat-n">92</p><p class="stat-l">SEO</p></li>
         </ul>
-        <p class="copy" data-reveal><span class="placeholder">[RESULTS COPY]</span></p>
+        <div class="copy" data-reveal><p>I ran a dedicated performance pass and added 11 database indexes to keep queries fast as listings grow.</p><p>Lighthouse, mobile, live site:</p><ul><li>Performance 66</li><li>Accessibility 94</li><li>Best practices 100</li><li>SEO 92</li></ul></div>
       </div>
     </section>
     <section class="cs-section" aria-labelledby="stack">
       <h2 id="stack" data-scramble>Tech stack</h2>
       <div data-reveal>
-        <ul class="chips"><li class="chip">Node.js</li><li class="chip">Supabase</li><li class="chip">Stripe</li><li class="chip">Cloudflare</li></ul>
-        <p class="copy"><span class="placeholder">[TECH STACK NOTES]</span></p>
+        <ul class="chips"><li class="chip">HTML</li><li class="chip">SCSS</li><li class="chip">JavaScript</li><li class="chip">Node.js / Express</li><li class="chip">Supabase (PostgreSQL + Auth)</li><li class="chip">Stripe</li><li class="chip">Cloudflare Workers</li><li class="chip">Railway</li></ul>
       </div>
     </section>
     <section class="cs-section" aria-labelledby="gallery">
