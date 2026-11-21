@@ -4,7 +4,8 @@
     "vendor": "node scripts/copy-vendor.mjs",
     "serve": "npx --yes serve -l 8080 .",
     "build": "node scripts/build.mjs",
-    "capture": "node scripts/capture-previews.mjs"
+    "capture": "node scripts/capture-previews.mjs",
+    "deploy": "npm run build && npx wrangler pages deploy dist --project-name progress-dev"
   },
   "type": "module",
   "devDependencies": {

@@ -3,6 +3,7 @@
   and the "More work" grid (featured: false) from this list.
   platformTag: custom-app | shopify | wordpress | ai
   previewImage: a tall full-page WebP screenshot, 1200px wide (it auto-scrolls inside the window frame).
+  mobileImage / mobileHeight: optional 390px full-page screenshot for the phone mockup (npm run capture makes it).
   previewHeight: that image's real pixel height (stops layout shift). Optional, defaults to 3000.
 */
 window.PROJECTS = [
@@ -29,7 +30,9 @@ window.PROJECTS = [
     liveUrl: 'https://progress-coffee.myshopify.com',
     caseStudyUrl: 'case-studies/dripster.html',
     previewImage: 'assets/previews/p2-full.webp',
-    previewHeight: 4423,
+    previewHeight: 4439,
+    mobileImage: 'assets/previews/p2-mobile.webp',
+    mobileHeight: 7512,
     featured: true,
     note: 'Password: dripster'
   },
@@ -44,6 +47,8 @@ window.PROJECTS = [
     caseStudyUrl: 'case-studies/affinity-talent.html',
     previewImage: 'assets/previews/p3-full.webp',
     previewHeight: 2802,
+    mobileImage: 'assets/previews/p3-mobile.webp',
+    mobileHeight: 5584,
     featured: true
   }
 ];

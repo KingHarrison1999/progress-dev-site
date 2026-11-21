@@ -2,7 +2,7 @@
 import { cpSync, rmSync, mkdirSync } from 'node:fs';
 
 const publicFiles = [
-  'index.html', '404.html', 'case-studies', 'assets',
+  'index.html', '404.html', 'privacy.html', 'case-studies', 'assets',
   'favicon.svg', 'favicon-32.png', 'apple-touch-icon.png',
   '_headers', 'robots.txt', 'sitemap.xml',
 ];

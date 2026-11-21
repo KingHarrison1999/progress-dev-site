@@ -26,8 +26,11 @@
           <div class="win-wrap">
             <div class="win">
               <div class="win-bar" aria-hidden="true"><i></i><i></i><i></i><span>${esc(host(p.liveUrl))}</span></div>
-              <div class="win-view"><img src="${esc(p.previewImage)}" width="1200" height="${p.previewHeight || 3000}" loading="lazy" decoding="async" alt="Full-page screenshot of the ${esc(p.name)} website"></div>
-            </div>
+              <div class="win-view" tabindex="0" role="region" aria-label="Scrollable preview of the ${esc(p.name)} website" data-lenis-prevent-wheel><img src="${esc(p.previewImage)}" width="1200" height="${p.previewHeight || 3000}" loading="lazy" decoding="async" alt="Full-page screenshot of the ${esc(p.name)} website"></div>
+            </div>${p.mobileImage ? `
+            <div class="phone">
+              <div class="phone-view" tabindex="0" role="region" aria-label="Scrollable mobile preview of the ${esc(p.name)} website" data-lenis-prevent-wheel><img src="${esc(p.mobileImage)}" width="390" height="${p.mobileHeight || 2000}" loading="lazy" decoding="async" alt="Mobile screenshot of the ${esc(p.name)} website"></div>
+            </div>` : ''}
           </div>
           <div class="proj-meta">
             <div>
@@ -138,6 +141,44 @@
     if (el) el.scrollIntoView({ block: 'start' });
   };
   if (location.hash) { jump(); addEventListener('load', () => requestAnimationFrame(jump)); }
+
+  /* ---------- Previews: user-scrollable, plus a slow auto-scroll (one pass ~52s) that yields to the user ---------- */
+  const PASS_MS = 52000, RESUME_MS = 4000, END_HOLD_MS = 2500;
+  function previewScroll(el) {
+    let pos = 0, dir = 1, expected = 0, last = 0, holdUntil = 0, raf = 0;
+    let rested = performance.now(), hover = false, touching = false, visible = false;
+    const touch = () => { rested = performance.now(); };
+    el.addEventListener('wheel', touch, { passive: true });
+    el.addEventListener('pointerdown', touch);
+    el.addEventListener('pointerup', touch);
+    el.addEventListener('keydown', touch);
+    el.addEventListener('touchstart', () => { touching = true; }, { passive: true });
+    el.addEventListener('touchend', () => { touching = false; touch(); });
+    el.addEventListener('touchcancel', () => { touching = false; touch(); });
+    el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+    el.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hover = false; touch(); } });
+    el.addEventListener('scroll', () => {
+      if (Math.abs(el.scrollTop - expected) > 1.5) { pos = expected = el.scrollTop; touch(); } // not our own scroll
+    }, { passive: true });
+    if (reduce) return;
+    const tick = t => {
+      raf = visible ? requestAnimationFrame(tick) : 0;
+      const dt = Math.min(t - last, 64);
+      last = t;
+      if (hover || touching || t - rested < RESUME_MS || t < holdUntil) return;
+      const max = el.scrollHeight - el.clientHeight;
+      if (max <= 0) return;
+      pos = Math.min(max, Math.max(0, pos + dir * max * dt / PASS_MS));
+      el.scrollTop = pos;
+      expected = el.scrollTop;
+      if (pos >= max || pos <= 0) { dir = pos <= 0 ? 1 : -1; holdUntil = t + END_HOLD_MS; }
+    };
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
+    }).observe(el);
+  }
+  $$('.win-view, .phone-view').forEach(previewScroll);
 
   /* ---------- Motion. Everything below is skipped under reduced motion. ---------- */
   if (reduce) return;

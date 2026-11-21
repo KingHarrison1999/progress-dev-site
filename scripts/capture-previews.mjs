@@ -1,4 +1,4 @@
-// Takes the full-page and gallery screenshots of the three live sites into assets/previews/.
+// Takes the full-page and gallery screenshots (1200px desktop) and a 390px mobile full-page shot of the three live sites into assets/previews/.
 // Run: npm run capture            (all sites)   or   node scripts/capture-previews.mjs p2   (one site)
 // Needs: npx playwright install chromium
 import { chromium } from 'playwright';
@@ -144,5 +144,20 @@ for (const [id, site] of Object.entries(sites)) {
     console.log(`${id}-shot-${i + 1}`, shot.name, page.url(), res);
   }
   await ctx.close();
+
+  // Mobile full page (390px, shown in the phone mockup): <id>-mobile.webp
+  const mctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, isMobile: true, hasTouch: true, locale: 'en-GB' });
+  const mpage = await mctx.newPage();
+  await mpage.goto(site.home, { waitUntil: 'networkidle' });
+  if (site.password && mpage.url().includes('/password')) {
+    await mpage.fill('input[type=password]', site.password);
+    await Promise.all([mpage.waitForNavigation({ waitUntil: 'networkidle' }), mpage.click('button[type=submit]')]);
+  }
+  await mpage.goto(site.home, { waitUntil: 'networkidle' });
+  await settle(mpage, site);
+  const mfull = await mpage.screenshot({ fullPage: true, type: 'png' });
+  report[id].mobile = await toWebp(mfull, `${OUT}/${id}-mobile.webp`, { fullPage: true });
+  console.log(`${id}-mobile`, report[id].mobile);
+  await mctx.close();
 }
 await browser.close();
