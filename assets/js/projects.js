@@ -17,7 +17,9 @@ window.PROJECTS = [
     liveUrl: 'https://portfolio-marketplace-frontend.kingharrison1999.workers.dev',
     caseStudyUrl: 'case-studies/inseason.html',
     previewImage: 'assets/previews/p1-full.webp',
-    previewHeight: 4327,
+    previewHeight: 4883,
+    mobileImage: 'assets/previews/p1-mobile.webp',
+    mobileHeight: 7141,
     featured: true
   },
   {
